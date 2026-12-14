@@ -1,8 +1,15 @@
-
 #include <iostream>
+#include "Day1.h"
 
-int main()
+Day1::Day1()
 {
-    std::cout << "Hello World!\n";
 }
 
+Day1::~Day1()
+{
+}
+
+void Day1::SolvePuzzle(const std::string& puzzleInput)
+{
+
+}
