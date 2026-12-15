@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37827.9
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Day1", "Day1\Day1.vcxproj", "{FAC83F0C-A7A0-4B18-B771-3C42323399F1}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Solutions_AOC", "Solutions_AOC\Solutions_AOC.vcxproj", "{FAC83F0C-A7A0-4B18-B771-3C42323399F1}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SolutionRunner", "SolutionRunner\SolutionRunner.vcxproj", "{CC5A37A5-2135-4725-B34C-692B08BB860F}"
 EndProject

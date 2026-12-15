@@ -5,7 +5,7 @@
 #include<array>
 #include<string_view>
 
-#include"../Day1/Day1.h"
+#include"../Solutions_AOC/Solutions_AOC.h"
 
 
 static inline std::string FileNameForDay(int day)
@@ -32,7 +32,7 @@ static inline std::unique_ptr<Day> GetDay(int dayNum)
 int main()
 {
 	
-	constexpr int currentDayNum = 1;
+	constexpr int currentDayNum = 2;
 
 	std::unique_ptr<Day> currentDay = GetDay(currentDayNum);
 

@@ -134,8 +134,9 @@
       <Project>{9304af48-79a1-44fc-bdf2-b6f8712e3a40}</Project>
       <Name>Algorithms_AOC</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Day1\Day1.vcxproj">
+    <ProjectReference Include="..\Solutions_AOC\Solutions_AOC.vcxproj">
       <Project>{fac83f0c-a7a0-4b18-b771-3c42323399f1}</Project>
+      <Name>Solutions_AOC</Name>
     </ProjectReference>
     <ProjectReference Include="..\Daytemplate\Daytemplate.vcxproj">
       <Project>{971ce91b-d718-4ed1-bdf1-8b175bea0bc8}</Project>

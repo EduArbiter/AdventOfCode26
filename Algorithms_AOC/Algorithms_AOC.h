@@ -69,13 +69,13 @@ namespace algorithms_aoc
     }
 
     template<typename T>
-concept Parsable = std::same_as<T, std::string>
+    concept Parsable = std::same_as<T, std::string>
                 || std::same_as<T, std::string_view>
                 || std::same_as<T, bool>
                 || (std::is_arithmetic_v<T> && !std::same_as<T, char>);
     
     template<Parsable T>
-std::optional<T> StringTo(std::string_view str)
+    std::optional<T> StringTo(std::string_view str)
     {
         if constexpr (std::same_as<T, std::string>)
         {
@@ -127,5 +127,7 @@ std::optional<T> StringTo(std::string_view str)
 
         return result;
     }
+
+    
     
 };
