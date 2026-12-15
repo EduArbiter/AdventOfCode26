@@ -14,9 +14,36 @@
 
 namespace algorithms_aoc
 {
-    template<size_t N, typename T>
+    template<typename T>
     requires std::is_arithmetic_v<T>
-    std::array<T, N> GetMostCommonNumbers(std::span<const T> input, bool preferSmallerNumbers = true)
+    struct NumberFrequency
+    {
+        T number;
+        size_t count;
+
+        NumberFrequency(const std::pair<const T, size_t>& kvp)
+        : number(kvp.first), count(kvp.second) {}
+        
+    };
+    
+    template<typename T, bool ReturnHigher = true, bool PreferSmaller = true>
+    requires std::is_arithmetic_v<T>
+    bool CompareFrequency(NumberFrequency<T> a, NumberFrequency<T> b)
+    {
+        if (a.count != b.count)
+        {
+            return ReturnHigher 
+            ? a.count > b.count 
+            : a.count < b.count;
+        }
+        return PreferSmaller
+        ? a.number < b.number
+        : a.number > b.number;
+    }
+    
+    template<size_t N, typename T, bool ReturnHigher = true, bool PreferSmaller = true>
+    requires std::is_arithmetic_v<T>
+    std::array<T, N> GetTFrequencyNumbers(std::span<const T> input)
     {
         std::map<T, size_t> counts;
         
@@ -27,23 +54,15 @@ namespace algorithms_aoc
             ++counts[num];
         }
 
-        std::vector<std::pair<T, size_t>> mostCommonNumbers(counts.begin(), counts.end());
+        std::vector<NumberFrequency<T>> mostCommonNumbers(counts.begin(), counts.end());
         
-        std::sort(mostCommonNumbers.begin(), mostCommonNumbers.end(), [&](const std::pair<T, T>& a, const std::pair<T, T>& b)
-        {
-            if (a.second != b.second)
-                return a.second > b.second; // Higher frequency first
-            
-            if (preferSmallerNumbers)
-                return a.first < b.first;    // Smaller number wins ties
-             return a.first > b.first;       // bigger number wins ties
-         });
+        std::sort(mostCommonNumbers.begin(), mostCommonNumbers.end(),CompareFrequency<T, ReturnHigher, PreferSmaller>);
 
         std::array<T, N> result{};
         
         for (size_t i = 0; i < mostCommonNumbers.size() && i < N; ++i)
         {
-            result[i] = mostCommonNumbers[i].first;
+            result[i] = mostCommonNumbers[i].number;
         }
         
         return result;

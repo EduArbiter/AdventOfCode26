@@ -20,7 +20,7 @@ void Day1::SolvePuzzle(const std::string& puzzleInput)
 		std::cout<<"Puzzle Parse to vector<long> successful\n";
 	}
 	std::span<const long> spanView = std::span(convertedInput);
-	auto Top3Numbers = algorithms_aoc::GetMostCommonNumbers<3>(spanView);
+	auto Top3Numbers = algorithms_aoc::GetTFrequencyNumbers<3>(spanView);
 	
 	if (Top3Numbers.empty() || Top3Numbers.size() <3)
 	{
