@@ -133,9 +133,16 @@
     <ClInclude Include="Day1.h" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Algorithms_AOC\Algorithms_AOC.vcxproj">
+      <Project>{9304af48-79a1-44fc-bdf2-b6f8712e3a40}</Project>
+      <Name>Algorithms_AOC</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Daytemplate\Daytemplate.vcxproj">
       <Project>{971ce91b-d718-4ed1-bdf1-8b175bea0bc8}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\SolutionRunner\Day1Input.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

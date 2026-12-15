@@ -5,9 +5,10 @@
 class Day
 {
 public:
-	Day();
-	virtual ~Day() = 0;
+	Day() = default;
 
-	virtual void SolvePuzzle(const std::string& puzzleInput) = 0;
+	virtual ~Day() = default;
+
+	virtual void SolvePuzzle(const std::string& puzzleInput);
 };
 

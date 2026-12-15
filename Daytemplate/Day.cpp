@@ -1,5 +1,8 @@
 #include "Day.h"
 
-Day::Day()
+#include <iostream>
+
+void Day::SolvePuzzle(const std::string& puzzleInput)
 {
+    std::cerr<<"\nSolvePuzzle Called on Base Day Class\n";
 }
