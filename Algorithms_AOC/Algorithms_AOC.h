@@ -41,7 +41,7 @@ namespace algorithms_aoc
         : a.number > b.number;
     }
     
-    template<size_t N, typename T, bool ReturnHigher = true, bool PreferSmaller = true>
+    template<size_t N, bool ReturnHigher = true, bool PreferSmaller = true, typename T>
     requires std::is_arithmetic_v<T>
     std::array<T, N> GetTFrequencyNumbers(std::span<const T> input)
     {
