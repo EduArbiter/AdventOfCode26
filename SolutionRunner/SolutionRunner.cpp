@@ -10,7 +10,7 @@
 
 static inline std::string FileNameForDay(int day)
 {
-	std::stringstream ss;
+	std::stringstream ss{};
 	ss << "Day" << day << "Input.txt";
 
 	return ss.str();
@@ -22,9 +22,10 @@ static inline std::unique_ptr<Day> GetDay(int dayNum)
 	{
 	case 1:
 		return std::make_unique<Day1>();
+	case 2:
+		return std::make_unique<Day2>();
 	default:
-		return std::unique_ptr<Day>();
-		break;
+		return std::make_unique<Day>();
 	}
 }
 
@@ -40,6 +41,8 @@ int main()
 
 	if (parser.HandleFile(FileNameForDay(currentDayNum)))
 	{
+		std::cout<<parser.FileContents()<<std::endl;
+		
 		currentDay->SolvePuzzle(parser.FileContents());
 	}
 
