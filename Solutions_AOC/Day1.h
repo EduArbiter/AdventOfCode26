@@ -7,9 +7,9 @@ class Day1 : public Day
 {
 public:
 	Day1() = default;
-	virtual ~Day1() override = default;
+	~Day1() override = default;
 
-	virtual void SolvePuzzle(const std::string& puzzleInput) override;
+	void SolvePuzzle(const std::string& puzzleInput) override;
 	 
 private:
 
