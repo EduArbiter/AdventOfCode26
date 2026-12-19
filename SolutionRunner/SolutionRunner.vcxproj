@@ -145,6 +145,7 @@
   <ItemGroup>
     <Content Include="Day1Input.txt" />
     <Content Include="Day2Input.txt" />
+    <Content Include="Day3Input.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
